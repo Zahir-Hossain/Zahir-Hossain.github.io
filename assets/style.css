@@ -372,3 +372,21 @@ html[data-theme="dark"] .side-nav-btn{background:rgba(18,17,19,0.75);}
 .scroll-top-btn:hover{border-color:var(--amber);color:var(--amber);}
 .scroll-top-btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
 @media (max-width:760px){.scroll-top-btn{right:14px;bottom:14px;}}
+
+/* ---------- Fun projects ----------
+   Each card's diagram frame holds that project's live front page rather than
+   an illustration of it, so what a visitor sees is the real opening animation.
+   The frame is laid out at 1440px and scaled down by script, which is why the
+   iframe has no width in this file: a percentage width would give the card the
+   phone layout of the site instead of its desktop one.
+   pointer-events are off so the page scrolls over the card normally and the
+   card's own link is what responds to a click. */
+.fun-frame{position:relative;overflow:hidden;padding:0;background:#05070c;}
+.fun-frame iframe{
+  position:absolute;top:0;left:0;width:1440px;border:0;
+  transform-origin:0 0;pointer-events:none;
+}
+.fun-grid .entry .diagram{margin-bottom:18px;}
+@media (max-width:760px){
+  .fun-grid{grid-template-columns:1fr;}
+}

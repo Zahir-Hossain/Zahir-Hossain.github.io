@@ -63,6 +63,7 @@
     <a href="research.html">Research</a>
     <a href="publications.html">Publications</a>
     <a href="background.html">Background</a>
+    <a href="index.html#fun">Fun projects</a>
     <a href="#contact">Contact</a>
     <span class="sep"></span>
     <a class="icon-link" href="https://bd.linkedin.com/in/jahir-hossain" aria-label="LinkedIn">
@@ -132,6 +133,36 @@
           <p>Research and professional experience in AI evaluation and satellite imagery, plus the engineering, computing, and ML tools behind the work.</p>
           <a href="background.html">View background ↗</a>
         </div>
+      </div>
+    </section>
+
+    <section id="fun">
+      <p class="section-label">Fun projects</p>
+      <h2 class="section-title">Open-source tools I build and run as live sites. Each card below is that project's real front page, running.</h2>
+      <div class="entries fun-grid">
+
+        <div class="entry">
+          <div class="diagram fun-frame">
+            <iframe data-live="https://zahir-hossain.github.io/qphy/" title="QPhy, live front page"
+                    loading="lazy" tabindex="-1" scrolling="no" aria-hidden="true"></iframe>
+          </div>
+          <div class="cat">Interactive physics, in the browser</div>
+          <h3>QPhy</h3>
+          <p>A physics laboratory where the model is part of the product: thirty studies with real solvers, stated assumptions, and units carried through to the export.</p>
+          <a class="link" href="https://zahir-hossain.github.io/qphy/">Open QPhy ↗</a>
+        </div>
+
+        <div class="entry">
+          <div class="diagram fun-frame">
+            <iframe data-live="https://zahir-hossain.github.io/timeteller/" title="TimeTeller, live front page"
+                    loading="lazy" tabindex="-1" scrolling="no" aria-hidden="true"></iframe>
+          </div>
+          <div class="cat">Earth change, measured</div>
+          <h3>TimeTeller</h3>
+          <p>An Earth-change explorer for Bangladesh. Ten chapters measured from satellite records, and a tool that weighs each date before it draws anything.</p>
+          <a class="link" href="https://zahir-hossain.github.io/timeteller/">Open TimeTeller ↗</a>
+        </div>
+
       </div>
     </section>
 
@@ -223,5 +254,36 @@
 }
 </script>
 <script src="assets/site.js"></script>
+<script>
+/* Fun projects: each card frames that project's live front page.
+   Two things matter here. The frames are not loaded until they come near the
+   viewport, because each one starts a WebGL application and loading both on
+   first paint would cost the home page its opening. And each frame is laid
+   out at 1440px and scaled down, so the card shows the DESKTOP front page
+   rather than the phone one. */
+(function(){
+  var frames=[].slice.call(document.querySelectorAll('.fun-frame iframe'));
+  if(!frames.length) return;
+  var DESIGN=1440;
+  function fit(f){
+    var box=f.parentNode.getBoundingClientRect();
+    if(!box.width) return;
+    f.style.transform='scale('+(box.width/DESIGN)+')';
+    f.style.height=Math.round(box.height/(box.width/DESIGN))+'px';
+  }
+  function fitAll(){ frames.forEach(fit); }
+  fitAll();
+  window.addEventListener('resize',fitAll);
+  function load(f){ if(!f.src && f.dataset.live){ f.src=f.dataset.live; fit(f); } }
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ load(e.target); io.unobserve(e.target); } });
+    },{rootMargin:'320px'});
+    frames.forEach(function(f){ io.observe(f); });
+  } else {
+    frames.forEach(load);
+  }
+})();
+</script>
 </body>
 </html>
